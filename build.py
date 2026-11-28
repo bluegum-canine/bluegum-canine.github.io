@@ -147,12 +147,12 @@ CERT_LINE = (
     "that day. Until then this is what I am in the middle of, not something "
     "I have finished."
 )
-# Homepage — the twelve problems. Before the first client dogs there is no
+# Homepage — the common problems. Before the first client dogs there is no
 # caseload to generalise from, so the claim is about the trade, not about me.
-CALLS = ("Twelve problems account for most of the calls I get."
+CALLS = ("A dozen or so problems account for most of the calls I get."
          if TRADING else
-         "Twelve problems account for most of what people ring a dog trainer "
-         "about.")
+         "A dozen or so problems account for most of what people ring a dog "
+         "trainer about.")
 DOGS = ("Most of the dogs I see are not a first attempt"
         if TRADING else
         "Most dogs that reach a trainer are not a first attempt")
