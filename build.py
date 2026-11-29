@@ -771,9 +771,10 @@ def main():
         # argument. The IACP prong collar assessment is named on it.
         ("training-tools.html", "training-tools.html",
          "Training tools | %s" % BRAND,
-         "Prong and electronic collars: where I stand, what usually goes "
-         "wrong, and the cases where they are the kinder answer. 40 hours of "
-         "the qualification, plus the IACP Prong Collar Knowledge Assessment.",
+         "The clicker and markers, and the prong and electronic collars "
+         "people argue about: where I stand, what usually goes wrong, and "
+         "the cases where they are the kinder answer. Plus the IACP Prong "
+         "Collar Knowledge Assessment.",
          "/training-tools.html"),
         # Added 19 Nov 2026 after the kennel health and first aid lectures:
         # "not a vet, but I know what to look for". Fourth tab of the About
