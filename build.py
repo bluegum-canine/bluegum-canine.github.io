@@ -514,9 +514,9 @@ def footnav_html():
 BANNER = """<div class="opening-banner" role="note">
   <div class="wrap opening-banner-in">
     <span class="opening-banner-tag">Opening early 2027</span>
-    <span class="opening-banner-text">Twenty per cent off for my first six
-      months: <a href="mailto:%s?subject=Opening%%202027">email now to be first
-      on the list</a></span>
+    <span class="opening-banner-text">Taking first dogs in the new year:
+      <a href="mailto:%s?subject=Opening%%202027">email now to be first on the
+      list</a></span>
   </div>
 </div>
 """ % EMAIL if OPENING_BANNER else ""
