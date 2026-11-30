@@ -9,6 +9,7 @@ HTML to the repo root, which is what GitHub Pages serves.
 
 No dependencies, no toolchain. Edit a fragment, run this, commit.
 """
+import base64
 import datetime
 import hashlib
 import html
@@ -730,6 +731,29 @@ PROBLEMS = [
 ]
 
 
+def write_vcard():
+    """The "Save my contact" file. vCard 3.0 is what both iPhone and Android
+    read reliably. The photo is the engraved seal."""
+    with open(os.path.join(ROOT, "assets/img/contact-photo.jpg"), "rb") as f:
+        photo = base64.b64encode(f.read()).decode()
+    first, last = PROPRIETOR.split(" ", 1)
+    lines = ["BEGIN:VCARD", "VERSION:3.0", "N:%s;%s;;;" % (last, first),
+             "FN:%s" % PROPRIETOR, "ORG:%s" % BRAND, "TITLE:Master Dog Trainer"]
+    if not EMAIL_FIRST:
+        lines.append("TEL;TYPE=CELL,VOICE:%s" % PHONE_E164)
+    lines += ["EMAIL;TYPE=WORK,INTERNET:%s" % EMAIL, "URL:%s" % DOMAIN,
+              "ADR;TYPE=WORK:;;;;Co. Sligo;;Ireland",
+              "PHOTO;ENCODING=b;TYPE=JPEG:" + photo, "END:VCARD"]
+    out = ""
+    for l in lines:  # lines fold at 75, continuations start with a space
+        out += l[:74] + "\r\n"
+        for i in range(74, len(l), 73):
+            out += " " + l[i:i + 73] + "\r\n"
+    with open(os.path.join(ROOT, "CARD", "bluegum-canine.vcf"), "w",
+              newline="") as f:
+        f.write(out)
+
+
 def main():
     global CSSV
     CSSV = css_version()
@@ -844,6 +868,20 @@ def main():
         total += render(os.path.join(SRC, src_name), out, title, desc, cur)
         print("  %-28s %s" % (out, title[:52]))
 
+
+    # The contact page a QR code can open. The folder is in capitals because
+    # an all-capitals address packs into a smaller QR code; 404.html forwards
+    # any other spelling. Call appears, and the number goes into the contact
+    # card, once EMAIL_FIRST is off.
+    total += render(os.path.join(SRC, "card.html"), "CARD/index.html",
+                    "%s | Contact" % BRAND,
+                    "Save the contact details for %s, dog training and "
+                    "behaviour in Co. Sligo." % BRAND, shell=SPLASH_SHELL)
+    write_vcard()
+    total += render(os.path.join(SRC, "404.html"), "404.html",
+                    "Page not found | %s" % BRAND, "Page not found.",
+                    shell=SPLASH_SHELL)
+    print("  %-28s %s" % ("CARD/index.html", "contact card"))
 
     # Everyday obedience was merged into the one-to-one page on 15 Nov 2026.
     # The old address stays as a forwarder so links already out there work.

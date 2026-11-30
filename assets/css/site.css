@@ -782,3 +782,26 @@ a.contact-value:hover { color: var(--accent-text); }
   letter-spacing: .1em; font-size: .9rem; color: var(--paper);
   border: 1px solid rgba(242,237,228,.45); padding: .3rem .7rem .34rem;
 }
+
+/* ------------------------------------------------------------ contact card
+   /CARD/, the page the QR code can open, and the 404. Plain sans and large
+   tap targets: it is read on a phone, at arm's length, outdoors. */
+.card-page {
+  min-height: 100vh; min-height: 100svh; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2rem 1.25rem; text-align: center; color: var(--paper);
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.card-seal { width: min(46vw, 11.5rem); height: auto; margin: 0 0 1.25rem; }
+.card-name { font: 700 2.1rem/1.15 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 0; text-transform: none; color: var(--paper); margin: 0; }
+.card-role { font-size: 1.15rem; margin: .35rem 0 0; }
+.card-line { font-size: 1.05rem; margin: .25rem 0 0; }
+.card-buttons { width: 100%; max-width: 22rem; margin: 1.75rem 0 0; display: grid; gap: .8rem; }
+.card-btn {
+  display: block; padding: 1rem; border-radius: .7rem; background: var(--paper);
+  color: var(--moss-deep); font-size: 1.2rem; font-weight: 700; text-decoration: none;
+}
+.card-btn:hover { background: #fff; color: var(--moss-deep); }
+.card-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.card-fine { font-size: 1rem; line-height: 1.6; margin: 1.5rem 0 0; }
