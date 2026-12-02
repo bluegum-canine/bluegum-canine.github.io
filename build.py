@@ -629,7 +629,9 @@ SERVICES = [
     # Group classes shelved 28 Nov 2026 until there is a hall to run
     # them in (Open Questions Q-88). The page source is kept at
     # _src/services/group-classes.shelved.html; re-add this entry and
-    # rename the file to bring it back.
+    # rename the file to bring it back. WHEN YOU DO, remind Mark to put the
+    # group course option back in the Training Agreement (Schedule A), and
+    # restore the group payment line and cancellation terms on policies.html.
     ("behaviour-consultation", "Behaviour consultation",
      "Behaviour consultation",
      "Reactivity, aggression, anxiety and livestock worrying: an assessment "
