@@ -507,7 +507,8 @@ def nav_html(current):
 def footnav_html():
     return "\n          ".join(
         '<li><a href="%s">%s</a></li>' % (h, l)
-        for l, h in NAV + [("Qualification", "/qualification.html"),
+        for l, h in NAV + [("Articles", "/articles/"),
+                           ("Qualification", "/qualification.html"),
                            ("Policies", "/policies.html"),
                            ("Privacy", "/privacy.html")])
 
@@ -587,6 +588,7 @@ def render(fragment_path, out_path, title, desc, current="", shell=None):
                  ("CERT_TAG", CERT_TAG), ("CERT_LINE", CERT_LINE),
                  ("HEROV", asset_version("assets/img/hero-dogs.jpg")),
                  ("ANALYTICS_PARA", ANALYTICS_PARA),
+                 ("ARTICLE_LIST", article_list_html()),
                  ("CALLS", CALLS), ("DOGS", DOGS),
                  ("PROPRIETOR", PROPRIETOR), ("RBN", RBN),
                  ("PRIVACY_UPDATED", PRIVACY_UPDATED)]:
@@ -659,6 +661,41 @@ OFFERED = [s for s in SERVICES
            if s[0] not in ("assistance-dog-training", "working-dogs")]
 
 # --------------------------------------------------------------- case studies
+# Short articles under /articles/, newest first, with articles/index.html as
+# the hub. Added 2 Dec 2026. Linked from the footer and the common problems
+# page, not the top menu. To add one: write _src/articles/<slug>.html and add
+# a line here. (slug, title, date shown, one-line summary)
+ARTICLES = [
+    ("why-training-stalls", "Why training stalls around week three",
+     "2 December 2026",
+     "The first fortnight goes well, and then nothing. Four ordinary reasons, "
+     "none of which is the dog's limit."),
+    ("living-with-a-deaf-dog", "Living with a deaf dog",
+     "2 December 2026",
+     "A deaf dog is not harder to train. It has to be looking at you before "
+     "you can tell it anything."),
+    ("your-dog-does-not-have-to-like-other-dogs",
+     "Your dog does not have to like other dogs",
+     "2 December 2026",
+     "Choosy is normal in an adult dog. What a pet dog needs is tolerance, "
+     "not friendship."),
+    ("what-to-film", "What to film before you contact a trainer",
+     "2 December 2026",
+     "A minute of video tells me more than ten minutes of description. What "
+     "to capture, and what is not worth the risk."),
+]
+
+
+def article_list_html():
+    return "\n".join(
+        '      <li><span class="num">%02d</span>\n'
+        '        <div><a href="/articles/%s.html">\n'
+        '          <h3>%s</h3>\n'
+        '          <p>%s <span class="quiet">%s</span></p></a></div></li>'
+        % (i, slug, html.escape(title), html.escape(desc), date)
+        for i, (slug, title, date, desc) in enumerate(ARTICLES, 1))
+
+
 # One page per case under /case-studies/, with case-studies.html as the hub.
 CASES = [
     ("chloe", "Chloe", "Chloe: the dog with nothing to pay her with",
@@ -848,6 +885,11 @@ def main():
          "A one-page guide to housetraining a puppy: schedule, toilet spot, "
          "crate, accidents, and what to avoid. Download the PDF.",
          "/services.html"),
+        ("articles/index.html", "articles/index.html",
+         "Articles | %s" % BRAND,
+         "Short pieces on everyday questions about living with and training "
+         "a dog: stalled training, deaf dogs, other dogs, and what to film.",
+         "/problems/"),
         ("problems/index.html", "problems/index.html",
          "Common problems | %s" % BRAND,
          "Pulling on the lead, poor recall, nervousness, velcro dogs, "
@@ -903,6 +945,12 @@ def main():
                         "%s | %s" % (title, BRAND), desc, "/services.html")
         print("  %-28s %s" % (out, title))
 
+    for slug, title, _, desc in ARTICLES:
+        out = "articles/%s.html" % slug
+        total += render(os.path.join(SRC, out), out,
+                        "%s | %s" % (title, BRAND), desc, "/problems/")
+        print("  %-28s %s" % (out[:28], title[:52]))
+
     for slug, _, title, desc in CASES:
         out = "case-studies/%s.html" % slug
         total += render(os.path.join(SRC, out), out,
@@ -925,7 +973,8 @@ def main():
             "/contact.html", "/policies.html", "/privacy.html", "/problems/"] + \
            ["/problems/%s.html" % s for s, _, _ in PROBLEMS] + \
            ["/services/%s.html" % s for s, _, _, _ in SERVICES] + \
-           ["/case-studies/%s.html" % s for s, _, _, _ in CASES]
+           ["/case-studies/%s.html" % s for s, _, _, _ in CASES] + \
+           ["/articles/"] + ["/articles/%s.html" % a[0] for a in ARTICLES]
     sitemap = os.path.join(ROOT, "sitemap.xml")
     if PRIVATE:
         # A sitemap is an invitation. Don't publish one, and remove any
@@ -946,7 +995,8 @@ def main():
                     "Sitemap: %s/sitemap.xml\n" % DOMAIN)
 
     print("\n%d pages, %.1f KB of HTML" % (len(pages) + len(PROBLEMS)
-                                          + len(SERVICES) + len(CASES),
+                                          + len(SERVICES) + len(CASES)
+                                          + len(ARTICLES),
                                            total / 1024.0))
 
 
