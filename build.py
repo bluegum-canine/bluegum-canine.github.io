@@ -683,6 +683,14 @@ ARTICLES = [
      "2 December 2026",
      "A minute of video tells me more than ten minutes of description. What "
      "to capture, and what is not worth the risk."),
+    ("what-the-click-means", "What the click actually means",
+     "2 December 2026",
+     "A clicker does one job. What a click promises, how to teach it, and "
+     "the mistakes most people make."),
+    ("getting-a-dog-to-like-its-crate", "Getting a dog to like its crate",
+     "2 December 2026",
+     "The first lesson should teach the dog that going in pays. The dog "
+     "walks in; you do not put it in."),
 ]
 
 
