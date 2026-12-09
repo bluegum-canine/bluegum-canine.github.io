@@ -430,6 +430,18 @@ main > .section:first-child :is(h1, h2).display { font-size: clamp(1.7rem, 4vw, 
   text-align: center;
 }
 
+/* "Dogs I have worked with" on the about page: square photos, three across,
+   two on a phone. Captions are a name and one plain line. */
+.dogs-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem 1.4rem; margin-block: 2rem 2.2rem;
+}
+.dogs-grid figure { margin: 0; }
+.dogs-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.dogs-grid figcaption { font-size: 1rem; line-height: 1.45; margin-top: .65rem; }
+.dogs-grid figcaption strong { display: block; font-weight: 700; }
+@media (max-width: 40rem) { .dogs-grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem 1rem; } }
+
 /* portrait variant of the plate. A 3:2 frame either crops an upright photo
    through the head or letterboxes it into a thin strip in the middle; this
    gives it its own ratio and holds the width in so it does not tower over
