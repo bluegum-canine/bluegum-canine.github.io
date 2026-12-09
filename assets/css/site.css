@@ -205,6 +205,12 @@ em, .em { font-style: italic; }
   .masthead-in { flex-wrap: nowrap; }
   .wordmark-name, .wordmark-sub { white-space: nowrap; }
 }
+/* Narrow desktop and tablet: seven menu items no longer fit beside the name
+   and the button, so the menu takes a row of its own under them. */
+@media (min-width: 52.01rem) and (max-width: 63.99rem) {
+  .masthead-call { margin-left: auto; }
+  .nav { order: 3; width: 100%; padding-bottom: .55rem; }
+}
 
 /* Mobile: a real menu instead of the nav wrapping onto two extra rows and
    eating a quarter of the fold. <details> so it works without JavaScript. */

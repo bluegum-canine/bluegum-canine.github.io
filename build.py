@@ -196,6 +196,7 @@ NAV = [
     ("The method", "/method.html"),
     ("Common problems", "/problems/"),
     ("Case studies", "/case-studies.html"),
+    ("Articles", "/articles/"),
     ("About", "/about.html"),
     ("Contact", "/contact.html"),
 ]
@@ -507,8 +508,7 @@ def nav_html(current):
 def footnav_html():
     return "\n          ".join(
         '<li><a href="%s">%s</a></li>' % (h, l)
-        for l, h in NAV + [("Articles", "/articles/"),
-                           ("Qualification", "/qualification.html"),
+        for l, h in NAV + [("Qualification", "/qualification.html"),
                            ("Policies", "/policies.html"),
                            ("Privacy", "/privacy.html")])
 
@@ -662,8 +662,8 @@ OFFERED = [s for s in SERVICES
 
 # --------------------------------------------------------------- case studies
 # Short articles under /articles/, newest first, with articles/index.html as
-# the hub. Added 2 Dec 2026. Linked from the footer and the common problems
-# page, not the top menu. To add one: write _src/articles/<slug>.html and add
+# the hub. Added 2 Dec 2026. In the top menu since 9 Dec 2026, and linked
+# from the common problems page. To add one: write _src/articles/<slug>.html and add
 # a line here. (slug, title, date shown, one-line summary)
 ARTICLES = [
     ("why-training-stalls", "Why training stalls around week three",
@@ -897,7 +897,7 @@ def main():
          "Articles | %s" % BRAND,
          "Short pieces on everyday questions about living with and training "
          "a dog: stalled training, deaf dogs, other dogs, and what to film.",
-         "/problems/"),
+         "/articles/"),
         ("problems/index.html", "problems/index.html",
          "Common problems | %s" % BRAND,
          "Pulling on the lead, poor recall, nervousness, velcro dogs, "
@@ -956,7 +956,7 @@ def main():
     for slug, title, _, desc in ARTICLES:
         out = "articles/%s.html" % slug
         total += render(os.path.join(SRC, out), out,
-                        "%s | %s" % (title, BRAND), desc, "/problems/")
+                        "%s | %s" % (title, BRAND), desc, "/articles/")
         print("  %-28s %s" % (out[:28], title[:52]))
 
     for slug, _, title, desc in CASES:
