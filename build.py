@@ -661,7 +661,9 @@ OFFERED = [s for s in SERVICES
            if s[0] not in ("assistance-dog-training", "working-dogs")]
 
 # --------------------------------------------------------------- case studies
-# Short articles under /articles/, oldest first (add new ones at the bottom), with articles/index.html as
+# Short articles under /articles/. Keep this list oldest first and add new
+# ones at the bottom: the hub shows it reversed, newest at the top, and each
+# article keeps its own number. articles/index.html is
 # the hub. Added 2 Dec 2026. In the top menu since 9 Dec 2026, and linked
 # from the common problems page. To add one: write _src/articles/<slug>.html and add
 # a line here. (slug, title, date shown, one-line summary)
@@ -701,7 +703,8 @@ def article_list_html():
         '          <h3>%s</h3>\n'
         '          <p>%s <span class="quiet">%s</span></p></a></div></li>'
         % (i, slug, html.escape(title), html.escape(desc), date)
-        for i, (slug, title, date, desc) in enumerate(ARTICLES, 1))
+        for i, (slug, title, date, desc)
+        in reversed(list(enumerate(ARTICLES, 1))))
 
 
 # One page per case under /case-studies/, with case-studies.html as the hub.
