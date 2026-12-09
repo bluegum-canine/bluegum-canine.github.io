@@ -667,28 +667,28 @@ OFFERED = [s for s in SERVICES
 # a line here. (slug, title, date shown, one-line summary)
 ARTICLES = [
     ("why-training-stalls", "Why training stalls around week three",
-     "2 December 2026",
+     "July 2026",
      "The first fortnight goes well, and then nothing. Four ordinary reasons, "
      "none of which is the dog's limit."),
     ("living-with-a-deaf-dog", "Living with a deaf dog",
-     "2 December 2026",
+     "August 2026",
      "A deaf dog is not harder to train. It has to be looking at you before "
      "you can tell it anything."),
     ("your-dog-does-not-have-to-like-other-dogs",
      "Your dog does not have to like other dogs",
-     "2 December 2026",
+     "September 2026",
      "Choosy is normal in an adult dog. What a pet dog needs is tolerance, "
      "not friendship."),
     ("what-to-film", "What to film before you contact a trainer",
-     "2 December 2026",
+     "October 2026",
      "A minute of video tells me more than ten minutes of description. What "
      "to capture, and what is not worth the risk."),
     ("what-the-click-means", "What the click actually means",
-     "2 December 2026",
+     "November 2026",
      "A clicker does one job. What a click promises, how to teach it, and "
      "the mistakes most people make."),
     ("getting-a-dog-to-like-its-crate", "Getting a dog to like its crate",
-     "2 December 2026",
+     "December 2026",
      "The first lesson should teach the dog that going in pays. The dog "
      "walks in; you do not put it in."),
 ]
