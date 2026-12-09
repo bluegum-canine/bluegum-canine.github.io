@@ -661,7 +661,7 @@ OFFERED = [s for s in SERVICES
            if s[0] not in ("assistance-dog-training", "working-dogs")]
 
 # --------------------------------------------------------------- case studies
-# Short articles under /articles/, newest first, with articles/index.html as
+# Short articles under /articles/, oldest first (add new ones at the bottom), with articles/index.html as
 # the hub. Added 2 Dec 2026. In the top menu since 9 Dec 2026, and linked
 # from the common problems page. To add one: write _src/articles/<slug>.html and add
 # a line here. (slug, title, date shown, one-line summary)
