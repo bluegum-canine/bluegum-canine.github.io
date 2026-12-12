@@ -56,6 +56,17 @@ FACEBOOK = "https://www.facebook.com/BluegumCanine"
 # Mark, 19 Nov 2026: the Facebook page is not in use yet. Set True to bring the
 # footer icon and the schema link back.
 SHOW_FACEBOOK = False
+
+# Case studies shelved 12 Dec 2026 until there is local work to write up
+# (Mark's call: Chloe, Stevie and Luke were all trained in the US). The page
+# sources stay in _src/case-studies.html and _src/case-studies/. While this is
+# False the menu entry goes, the pages are not built, and their old addresses
+# redirect to the "dogs I have worked with" section of the about page.
+# WHEN YOU SET THIS BACK TO True, also restore the two links that were taken
+# out of the copy: "See also the case studies" on
+# _src/services/residential-training.html and the last item of the "Related"
+# line on _src/services/behaviour-consultation.html.
+SHOW_CASES = False
 FB_LINK = '''
             <a href="%s" target="_blank" rel="noopener noreferrer"
                aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24"
@@ -196,10 +207,12 @@ NAV = [
     ("The method", "/method.html"),
     ("Common problems", "/problems/"),
     ("Case studies", "/case-studies.html"),
-    ("Articles", "/articles/"),
+    ("Useful info", "/articles/"),
     ("About", "/about.html"),
     ("Contact", "/contact.html"),
 ]
+if not SHOW_CASES:
+    NAV = [n for n in NAV if n[1] != "/case-studies.html"]
 
 # --------------------------------------------------------------- structured data
 # Feeds Google's local results. Keep this in step with the Google Business
@@ -679,7 +692,8 @@ ARTICLES = [
     ("your-dog-does-not-have-to-like-other-dogs",
      "Your dog does not have to like other dogs",
      "September 2026",
-     "Choosy is normal in an adult dog. What a pet dog needs is tolerance, "
+     "Being selective is normal in an adult dog. What a pet dog needs is "
+     "tolerance, "
      "not friendship."),
     ("what-to-film", "What to film before you contact a trainer",
      "October 2026",
@@ -897,7 +911,7 @@ def main():
          "crate, accidents, and what to avoid. Download the PDF.",
          "/services.html"),
         ("articles/index.html", "articles/index.html",
-         "Articles | %s" % BRAND,
+         "Useful info | %s" % BRAND,
          "Short pieces on everyday questions about living with and training "
          "a dog: stalled training, deaf dogs, other dogs, and what to film.",
          "/articles/"),
@@ -919,6 +933,8 @@ def main():
     elif os.path.exists(home_copy):
         # Launched: the home page is back at the root, so drop the copy.
         os.remove(home_copy)
+    if not SHOW_CASES:
+        pages = [p for p in pages if p[1] != "case-studies.html"]
     for src_name, out, title, desc, cur in pages:
         total += render(os.path.join(SRC, src_name), out, title, desc, cur)
         print("  %-28s %s" % (out, title[:52]))
@@ -964,9 +980,26 @@ def main():
 
     for slug, _, title, desc in CASES:
         out = "case-studies/%s.html" % slug
+        if not SHOW_CASES:
+            continue
         total += render(os.path.join(SRC, out), out,
                         "%s | %s" % (title, BRAND), desc, "/case-studies.html")
         print("  %-28s %s" % (out, title[:52]))
+    if not SHOW_CASES:
+        # Old addresses keep working: send them to the about page section.
+        stub = ('<!doctype html>\n<meta charset="utf-8">\n'
+                '<title>Moved | %s</title>\n'
+                '<meta name="robots" content="noindex, nofollow">\n'
+                '<link rel="canonical" href="%s/about.html">\n'
+                '<meta http-equiv="refresh" content="0; url=/about.html#dogs">\n'
+                '<p>The case studies are not on the site at the moment. '
+                '<a href="/about.html#dogs">See a few of the dogs I have '
+                'worked with</a>.</p>\n' % (BRAND, DOMAIN))
+        for out in ["case-studies.html"] + ["case-studies/%s.html" % c[0]
+                                            for c in CASES]:
+            with open(os.path.join(ROOT, out), "w") as f:
+                f.write(stub)
+        print("  case studies shelved: %d redirect stubs" % (len(CASES) + 1))
 
     # one page per problem
     for slug, title, desc in PROBLEMS:
@@ -980,11 +1013,12 @@ def main():
             "/services.html", "/method.html", "/about.html",
             "/qualification.html", "/training-tools.html", "/dog-health.html",
             "/assistance-dogs.html", "/puppy-housetraining.html",
-            "/case-studies.html",
             "/contact.html", "/policies.html", "/privacy.html", "/problems/"] + \
            ["/problems/%s.html" % s for s, _, _ in PROBLEMS] + \
            ["/services/%s.html" % s for s, _, _, _ in SERVICES] + \
-           ["/case-studies/%s.html" % s for s, _, _, _ in CASES] + \
+           (["/case-studies.html"] +
+            ["/case-studies/%s.html" % s for s, _, _, _ in CASES]
+            if SHOW_CASES else []) + \
            ["/articles/"] + ["/articles/%s.html" % a[0] for a in ARTICLES]
     sitemap = os.path.join(ROOT, "sitemap.xml")
     if PRIVATE:
@@ -1006,7 +1040,8 @@ def main():
                     "Sitemap: %s/sitemap.xml\n" % DOMAIN)
 
     print("\n%d pages, %.1f KB of HTML" % (len(pages) + len(PROBLEMS)
-                                          + len(SERVICES) + len(CASES)
+                                          + len(SERVICES)
+                                          + (len(CASES) if SHOW_CASES else 0)
                                           + len(ARTICLES),
                                            total / 1024.0))
 
