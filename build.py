@@ -131,7 +131,7 @@ EMAIL_CTA = """<p style="margin-top:1.4rem">Until the new year the best way to
 
 # About — the paragraph that carries the programme itself.
 CERT_STATUS = (
-    "The certificate is dated 18 December 2026."
+    "I graduated in December 2026."
     if QUALIFIED else
     "I am on the programme as I write this. It finishes on 18 December 2026 "
     "and the certificate is dated that day, so if you are reading this before "
@@ -153,7 +153,7 @@ CERT_TAG = ("Completed December 2026." if QUALIFIED
             else "In progress; finishes 18 December 2026.")
 # Qualification page — the opening statement of fact.
 CERT_LINE = (
-    "Certificate dated 18 December 2026."
+    "Completed December 2026."
     if QUALIFIED else
     "The programme finishes on 18 December 2026 and the certificate is dated "
     "that day. Until then this is what I am in the middle of, not something "
@@ -840,12 +840,12 @@ def main():
          "/method.html"),
         ("about.html", "about.html",
          "About %s | %s" % (PERSON, BRAND),
-         "Extensive experience with dogs, and %s at the Highland Canine "
+         "Extensive experience with dogs, and %s the Highland Canine "
          "School for Dog Trainers, North Carolina - a six-month residential "
          "programme, 960 hours. Full member of the International Association "
          "of Canine Professionals since 2025."
-         % ("a Master Trainer certificate" if QUALIFIED
-            else "completing the Master Trainer Program"),
+         % ("a Master Trainer certificate from" if QUALIFIED
+            else "completing the Master Trainer Program at"),
          "/about.html"),
         ("qualification.html", "qualification.html",
          "The qualification | %s" % BRAND,
